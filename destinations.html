@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Destinations – Incredible India | Rajwada Retreats</title>
+  <meta name="description" content="Explore 12 incredible Indian destinations with live weather: Jaipur, Udaipur, Varanasi, Kerala backwaters, Goa, Shimla and more.">
+  <meta property="og:title" content="Destinations – Incredible India | Rajwada Retreats">
+  <meta property="og:description" content="Explore 12 incredible Indian destinations with live weather: Jaipur, Udaipur, Varanasi, Kerala backwaters, Goa, Shimla and more.">
+  <meta name="theme-color" content="#7b1e3a">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600&family=Yatra+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="destinations">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero"><div class="wrap"><p class="kicker" style="color:var(--gold-soft)">Desh Dekho</p><h1>Explore incredible India</h1><p>Heritage cities, desert dunes, holy ghats and green backwaters, with live weather for each.</p></div><div id="hm"></div></section>
+
+    <section class="wrap">
+      <form class="filters" id="d-form" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:end;margin-bottom:1.4rem" role="search">
+        <div class="field"><label for="d-q">Search</label><input id="d-q" type="search" placeholder="City, state or sight, e.g. Taj" autocomplete="off"></div>
+        <div class="field"><label for="d-cat">Kind of trip</label><select id="d-cat"></select></div>
+        <label class="compare-check" style="padding-bottom:.7rem"><input type="checkbox" id="d-saved"> ♥ Saved only</label>
+      </form>
+      <p id="d-status" class="status" role="status"></p>
+      <p><small id="d-count"></small></p>
+      <div class="grid" id="d-grid"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <noscript><p style="padding:1rem;text-align:center">Please enable JavaScript to use Rajwada Retreats.</p></noscript>
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/destinations.js"></script>
+</body>
+</html>

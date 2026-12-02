@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Royal Stays – Palaces, Havelis & Forts | Rajwada Retreats</title>
+  <meta name="description" content="Browse and compare 12 royal heritage hotels across India: palaces in Rajasthan, houseboats in Kerala, desert camps and more.">
+  <meta property="og:title" content="Royal Stays – Palaces, Havelis & Forts | Rajwada Retreats">
+  <meta property="og:description" content="Browse and compare 12 royal heritage hotels across India: palaces in Rajasthan, houseboats in Kerala, desert camps and more.">
+  <meta name="theme-color" content="#7b1e3a">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600&family=Yatra+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="hotels">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero"><div class="wrap"><p class="kicker" style="color:var(--gold-soft)">Shahi Stays</p><h1>Find your royal stay</h1><p>Palaces, havelis, forts and a houseboat. Filter, compare and pick your favourite.</p></div><div id="hm"></div></section>
+
+    <section class="wrap">
+      <div class="split sidebar">
+        <!-- ===== Filters ===== -->
+        <aside aria-label="Filter hotels">
+          <form class="filters" id="filters" role="search">
+            <h3>Filter &amp; sort</h3>
+            <div class="field"><label for="f-q">Search city or hotel</label><input id="f-q" type="search" list="names" placeholder="e.g. Udaipur" autocomplete="off"><datalist id="names"></datalist></div>
+            <div class="field"><label for="f-state">State</label><select id="f-state"></select></div>
+            <div class="field"><label for="f-price">Max price per night: <strong id="price-out"></strong></label><input id="f-price" type="range" min="5000" step="500" value="25000"></div>
+            <div class="field"><label for="f-rating">Minimum rating</label>
+              <select id="f-rating"><option value="">Any rating</option><option value="4.5">4.5 ★ and above</option><option value="4.7">4.7 ★ and above</option></select></div>
+            <fieldset style="padding:.6rem .9rem"><legend>Type</legend><div class="checks" id="f-type"></div></fieldset>
+            <fieldset style="padding:.6rem .9rem"><legend>Amenities</legend><div class="checks" id="f-amen"></div></fieldset>
+            <div class="field"><label for="f-sort">Sort by</label>
+              <select id="f-sort"><option value="recommended">Recommended</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Rating</option></select></div>
+            <label class="compare-check"><input type="checkbox" id="f-saved"> ♥ Show saved only</label>
+            <button type="button" class="btn ghost" id="f-reset">Reset filters</button>
+          </form>
+        </aside>
+        <!-- ===== Results ===== -->
+        <div>
+          <p class="status msg ok" id="count" role="status" style="font-weight:600"></p>
+          <div class="grid" id="grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="section-head"><p class="kicker">Tariff at a glance</p><h2>All stays in one table</h2><p>Click any column heading to sort.</p></div>
+        <div class="table-scroll">
+          <table id="tariff">
+            <caption>Starting tariff for the Rajwada Room (₹ per night, before tax)</caption>
+            <thead><tr>
+              <th scope="col" data-key="name" aria-sort="none"><button>Hotel</button></th>
+              <th scope="col" data-key="city" aria-sort="none"><button>City</button></th>
+              <th scope="col" data-key="type" aria-sort="none"><button>Type</button></th>
+              <th scope="col" data-key="price" aria-sort="ascending"><button>Price</button></th>
+              <th scope="col" data-key="rating" aria-sort="none"><button>Rating</button></th>
+            </tr></thead>
+            <tbody id="tariff-body"></tbody>
+            <tfoot><tr><td colspan="5">GST: 12% up to ₹7,500 per night, 18% above. Sample data for a college project.</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="compare-bar" id="compare-bar"><span id="compare-text"></span><button class="btn gold small" id="compare-go">Compare now</button><button class="btn ghost small" style="color:#fff" id="compare-clear">Clear</button></div>
+
+  <div id="site-footer"></div>
+  <noscript><p style="padding:1rem;text-align:center">Please enable JavaScript to use Rajwada Retreats.</p></noscript>
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/hotels.js"></script>
+</body>
+</html>

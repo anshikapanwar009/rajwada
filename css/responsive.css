@@ -1,0 +1,53 @@
+/* ==========================================================================
+   responsive.css – bigger-screen rules  (mobile-first = min-width queries)
+   SYLLABUS: Unit 2 → media queries, mobile-first design, flexbox, grid
+   Breakpoints:  ≥640px tablet portrait · ≥960px laptop · ≥1200px desktop
+   ========================================================================== */
+
+@media (min-width: 640px) {
+  .search-form { flex-direction: row; align-items: center; border-radius: 999px; padding: .4rem; }
+  .stats { grid-template-columns: repeat(4, 1fr); }
+  .form-grid.two { grid-template-columns: 1fr 1fr; }
+  .form-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .choices.three { grid-template-columns: repeat(3, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 960px) {
+  /* header turns into one horizontal row */
+  #burger { display: none; }
+  .nav-menu { display: flex; position: static; flex-direction: row; gap: 1.2rem; padding: 0; border: 0; box-shadow: none; background: none; margin-right: .6rem; }
+  .nav-menu a { border: 0; padding: .3rem 0; position: relative; font-size: .95rem; }
+  .nav-menu a::after { content: ''; position: absolute; left: 0; bottom: -4px; height: 3px; width: 0; background: var(--saffron); border-radius: 3px; transition: width .25s; }
+  .nav-menu a:hover::after, .nav-menu a[aria-current='page']::after { width: 100%; }
+
+  .hero { padding-top: 3.5rem; padding-bottom: 15rem; }
+  .hero-grid { grid-template-columns: 1.1fr .9fr; }
+  .split { grid-template-columns: 1fr 1fr; align-items: start; }
+  .split.sidebar { grid-template-columns: 290px 1fr; }
+  .split.booking { grid-template-columns: 1.4fr 1fr; }
+  .split.booking .summary-wrap { position: sticky; top: 90px; }
+  .filters { position: sticky; top: 90px; }
+  .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1.3fr; }
+  .parade-item { width: 190px; }
+  .diya-row { bottom: 165px; }
+}
+
+@media (min-width: 1200px) {
+  .wrap { padding-block: 4rem; }
+  .grid.four { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Small phones: tighten things up (max-width is fine for tiny tweaks) */
+@media (max-width: 400px) {
+  .logo { font-size: 1.1rem; }
+  .logo small { display: none; }
+  .nav-inner { gap: .4rem; }
+}
+
+/* Printing a booking receipt: hide everything except the confirmation */
+@media print {
+  body { background: #fff; color: #000; }
+  .nav-bar, .site-footer, .greeting-bar, .filters, #to-top, #toast, .no-print, .summary-wrap, .history-col { display: none !important; }
+  .wrap { padding: 0; width: 100%; }
+}
